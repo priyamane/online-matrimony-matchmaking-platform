@@ -1,6 +1,5 @@
 package com.matrimonyproject.project.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -15,26 +14,24 @@ public class Profile {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
     private String fullName;
-
-    @Column(nullable = false)
     private Integer age;
-
-    @Column(nullable = false)
     private String location;
-
-    @Column(nullable = false)
-    private String education;
-
-    @Column(nullable = false)
+    private String religion;
     private String profession;
-
-    @Column(nullable = false)
+    private String education;
     private String tag;
+    private String imageUrl; // Added field for profile photo
+
+    public Profile() {
+    }
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getFullName() {
@@ -61,12 +58,12 @@ public class Profile {
         this.location = location;
     }
 
-    public String getEducation() {
-        return education;
+    public String getReligion() {
+        return religion;
     }
 
-    public void setEducation(String education) {
-        this.education = education;
+    public void setReligion(String religion) {
+        this.religion = religion;
     }
 
     public String getProfession() {
@@ -77,11 +74,27 @@ public class Profile {
         this.profession = profession;
     }
 
+    public String getEducation() {
+        return education;
+    }
+
+    public void setEducation(String education) {
+        this.education = education;
+    }
+
     public String getTag() {
         return tag;
     }
 
     public void setTag(String tag) {
         this.tag = tag;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | Love Knot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo"><a href="index.html">Love&nbsp;Knot</a></div>
+    <div class="nav-links">
+      <a href="index.html#matches">Matches</a>
+    </div>
+  </nav>
+
+  <section class="rsvp" style="min-height: 100vh; padding-top: 100px; display: flex; justify-content: center;">
+    <div class="rsvp-card" style="width: 100%; max-width: 500px;">
+      <h3 style="text-align: center;">Create Your Profile</h3>
+      <form id="register-form" enctype="multipart/form-data">
+        <input type="text" id="reg-name" placeholder="Full Name" required>
+        <input type="number" id="reg-age" placeholder="Age" required min="18">
+        <input type="text" id="reg-location" placeholder="City / Location" required>
+        <input type="text" id="reg-religion" placeholder="Religion" required>
+        <input type="text" id="reg-profession" placeholder="Profession" required>
+        <input type="text" id="reg-education" placeholder="Education" required>
+        
+        <label for="reg-photo" style="font-size: 0.8rem; color: var(--muted);">Upload Profile Photo</label>
+        <input type="file" id="reg-photo" name="photo" accept="image/*" required>
+        
+        <button type="submit" class="btn primary wide">Create Profile</button>
+      </form>
+      <p id="reg-message" style="margin-top: 15px; text-align: center; font-weight: 600;"></p>
+    </div>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>

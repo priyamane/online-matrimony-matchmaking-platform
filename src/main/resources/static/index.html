@@ -1,106 +1,28 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Matrimony | Find Your Match</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrimony Project</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="hero__content">
-      <p class="eyebrow">Trusted Matrimony Platform</p>
-      <h1>Meet the partner who matches your values.</h1>
-      <p class="subhead">Private profiles, curated suggestions, and secure messaging to help you find the right person.</p>
-      <div class="hero__cta">
-        <a class="btn primary" href="#quick-search">Start Matching</a>
-        <a class="btn ghost" href="#how-it-works">See how it works</a>
-      </div>
-    </div>
-    <div class="hero__stats">
-      <div><strong>25k+</strong><span>Verified members</span></div>
-      <div><strong>92%</strong><span>Profile completion rate</span></div>
-      <div><strong>24/7</strong><span>Support</span></div>
-    </div>
-  </header>
 
-  <section id="quick-search" class="panel">
-    <div class="panel__header">
-      <h2>Quick search</h2>
-      <p>Filter by age, location, religion/caste, and education.</p>
-    </div>
-    <form class="search-form">
-      <label>Age
-        <div class="two-col">
-          <input type="number" placeholder="From" min="18">
-          <input type="number" placeholder="To" min="18">
+    <header>
+        <h1>Matrimony Project</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Profiles</h2>
+        <div id="profiles-container" class="profiles-grid">
+            <!-- Profiles loaded via JS -->
         </div>
-      </label>
-      <label>Location
-        <input type="text" placeholder="City or state">
-      </label>
-      <label>Religion / Caste
-        <input type="text" placeholder="e.g., Hindu, Catholic, Sikh">
-      </label>
-      <label>Education
-        <input type="text" placeholder="e.g., B.Tech, MBA">
-      </label>
-      <button type="button" class="btn primary wide">View suggestions</button>
-    </form>
-  </section>
+    </div>
 
-  <section class="panel" id="featured">
-    <div class="panel__header">
-      <h2>Featured matches</h2>
-      <p>Handpicked profiles that align with your preferences.</p>
-    </div>
-    <div class="cards" id="profile-cards"></div>
-  </section>
-
-  <section id="how-it-works" class="panel steps">
-    <div class="panel__header">
-      <h2>How it works</h2>
-      <p>Simple steps to find your partner.</p>
-    </div>
-    <div class="steps__list">
-      <article>
-        <span class="badge">1</span>
-        <h3>Create & verify</h3>
-        <p>Complete your profile and verify contact details for trust and visibility.</p>
-      </article>
-      <article>
-        <span class="badge">2</span>
-        <h3>Review matches</h3>
-        <p>Get curated suggestions based on preferences like location, education, and values.</p>
-      </article>
-      <article>
-        <span class="badge">3</span>
-        <h3>Connect safely</h3>
-        <p>Send interests, accept requests, and chat in a secure, monitored environment.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="panel trust">
-    <div>
-      <h2>Privacy & safety first</h2>
-      <ul>
-        <li>Manual + automated profile checks</li>
-        <li>Report/block with rapid response</li>
-        <li>Secure data storage with encryption</li>
-      </ul>
-    </div>
-    <div class="cta-box">
-      <h3>Ready to meet someone genuine?</h3>
-      <p>Join now and see matches tailored to you.</p>
-      <a class="btn primary wide" href="#quick-search">Get started</a>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <span>© 2026 Matrimony Project</span>
-    <span>Support: support@matrimony.local</span>
-  </footer>
-  <script src="/app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

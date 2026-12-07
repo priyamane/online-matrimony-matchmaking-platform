@@ -6,8 +6,10 @@ public class ProfileResponse {
     private Integer age;
     private String location;
     private String education;
+    private String religion;
     private String profession;
-    private String tag;
+    private Double score;
+    private String imageUrl;
 
     public Long getId() {
         return id;
@@ -49,6 +51,14 @@ public class ProfileResponse {
         this.education = education;
     }
 
+    public String getReligion() {
+        return religion;
+    }
+
+    public void setReligion(String religion) {
+        this.religion = religion;
+    }
+
     public String getProfession() {
         return profession;
     }
@@ -57,11 +67,19 @@ public class ProfileResponse {
         this.profession = profession;
     }
 
-    public String getTag() {
-        return tag;
+    public Double getScore() {
+        return score;
     }
 
-    public void setTag(String tag) {
-        this.tag = tag;
+    public void setScore(Double score) {
+        this.score = score;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }

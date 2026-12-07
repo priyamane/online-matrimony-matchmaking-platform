@@ -1,33 +1,43 @@
-async function loadProfiles() {
-  const container = document.getElementById("profile-cards");
-  if (!container) return;
+document.addEventListener('DOMContentLoaded', () => {
+    fetchProfiles();
+});
 
-  container.innerHTML = `<div class="card"><p>Loading profiles...</p></div>`;
-
-  try {
-    const res = await fetch("/profiles");
-    if (!res.ok) throw new Error("Failed to load profiles");
-    const profiles = await res.json();
-
-    if (!profiles.length) {
-      container.innerHTML = `<div class="card"><p>No profiles yet.</p></div>`;
-      return;
+async function fetchProfiles() {
+    try {
+        const response = await fetch('/profiles');
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        const profiles = await response.json();
+        displayProfiles(profiles);
+    } catch (error) {
+        console.error('Error fetching profiles:', error);
+        document.getElementById('profiles-container').innerHTML = '<p>Unable to load profiles at this time.</p>';
     }
-
-    container.innerHTML = profiles.map(p => `
-      <article class="card">
-        <div class="tag">${p.tag ?? "Featured"}</div>
-        <h3>${p.fullName}, ${p.age}</h3>
-        <div class="meta">${p.location}</div>
-        <p>${p.profession}</p>
-        <p class="meta">${p.education}</p>
-        <button class="btn ghost">Send interest</button>
-      </article>
-    `).join("");
-  } catch (err) {
-    container.innerHTML = `<div class="card"><p>Could not load profiles. Please try again later.</p></div>`;
-    console.error(err);
-  }
 }
 
-loadProfiles();
+function displayProfiles(profiles) {
+    const container = document.getElementById('profiles-container');
+    container.innerHTML = ''; // Clear loading message
+
+    profiles.forEach(profile => {
+        const card = document.createElement('div');
+        card.className = 'profile-card';
+        
+        // Use a placeholder if no image is provided
+        const imgUrl = profile.imageUrl || 'https://via.placeholder.com/300x300?text=Profile';
+
+        card.innerHTML = `
+            <img src="${imgUrl}" alt="${profile.fullName}" class="profile-img">
+            <div class="profile-info">
+                <div class="profile-name">${profile.fullName}, ${profile.age}</div>
+                <div class="profile-details">
+                    ${profile.profession}<br>
+                    ${profile.location}
+                </div>
+                <span class="tag">${profile.tag || 'Member'}</span>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
